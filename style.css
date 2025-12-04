@@ -1,0 +1,236 @@
+/* RESET */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: "Poppins", sans-serif;
+}
+
+/* BACKGROUND */
+body {
+    background-color: #f6f6f6;
+    background-image: url("bg-login.jpg");
+    background-size: cover;           /* rata menutup layar tanpa pecah */
+    background-repeat: no-repeat;
+    background-position: center center;  /* FIX: motif tidak geser ke kanan */
+}
+
+
+/* WRAPPER */
+.container {
+    width: 100%;
+    height: 100vh;
+    position: relative;
+}
+
+/* LEFT SIDE LOGO (FULL IMAGE FROM MOCKUP) */
+.left-side {
+    position: absolute;
+    left: 8%;
+    top: 50%;
+    transform: translateY(-50%);
+}
+
+.brand-full {
+    width: 420px;          /* FIX: lebih besar dan proporsional */
+    height: auto;
+    display: block;
+}
+
+/* LOGIN CARD */
+.login-card {
+    background: #ffffff;
+    width: 460px;          /* FIX: card lebih besar */
+    padding: 45px 40px;    /* FIX: padding lebih besar */
+    border-radius: 22px;
+    box-shadow: 0 12px 30px rgba(0,0,0,0.12);
+
+    position: absolute;
+    right: 10%;
+    top: 50%;
+    transform: translateY(-50%);
+}
+
+/* CARD LOGO (SMALL LOGO AT TOP) */
+.card-logo {
+    width: 85px;     /* FIX: diperbesar */
+    display: block;
+    margin: 0 auto 12px auto;
+}
+
+/* CARD TITLE */
+.login-title {
+    text-align: center;
+    font-size: 24px;   /* FIX: diperbesar */
+    color: #b30000;
+    margin-bottom: 22px;
+}
+
+/* INPUT FIELDS */
+.login-card input {
+    width: 100%;
+    padding: 15px 18px;   /* FIX: lebih besar */
+    border-radius: 12px;
+    border: none;
+    background-color: #ffc6c6;
+    font-size: 15px;      /* FIX: lebih besar */
+    margin-bottom: 14px;
+    outline: none;
+}
+
+/* BUTTON WRAPPER */
+.button-row {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+}
+
+/* BUTTONS */
+.btn-outline,
+.btn-primary {
+    flex: 1;
+    padding: 12px 0;             /* FIX: lebih besar */
+    border-radius: 25px;         /* lebih modern */
+    font-size: 14px;             /* FIX: bigger text */
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.btn-outline {
+    background: #fff;
+    border: 2px solid #b30000;
+    color: #b30000;
+}
+
+.btn-primary {
+    background: #b30000;
+    border: none;
+    color: white;
+}
+
+.btn-outline:hover {
+    background: #ffe1e1;
+}
+
+.btn-primary:hover {
+    background: #d60000;
+}
+
+/* Background blur modal */
+.modal-backdrop.show {
+    backdrop-filter: blur(6px);
+}
+
+/* Modal animasi slide + fade */
+.login-animated {
+    border-radius: 18px;
+    animation: popupSlide 0.35s ease-out forwards;
+    background: #ffffffdd;
+    backdrop-filter: blur(10px);
+}
+
+@keyframes popupSlide {
+    from {
+        opacity: 0;
+        transform: translateY(40px) scale(0.95);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+/* Input form */
+.login-animated input,
+.login-animated select,
+.login-animated textarea {
+    padding: 12px;
+    border-radius: 12px;
+    border: 1px solid #ccc;
+    font-size: 15px;
+}
+
+/* Button style */
+.btn-primary,
+.btn-danger {
+    padding: 12px;
+    border-radius: 12px;
+    font-weight: bold;
+}
+
+input:focus, textarea:focus, select:focus {
+    border-color: #e63946;
+    box-shadow: 0 0 10px rgba(230, 57, 70, 0.4);
+    transition: 0.3s;
+}
+
+.btn-primary:hover {
+    transform: scale(1.05);
+    transition: 0.2s;
+}
+
+.btn-outline:hover {
+    background: #e63946;
+    color: white;
+    transform: scale(1.05);
+    transition: 0.2s;
+}
+
+/* ============================
+   ANIMASI LOGIN SUPER SMOOTH
+=============================*/
+
+/* Halaman fade */
+.fade-body {
+    animation: fadeIn 0.7s ease-out;
+}
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+/* Smooth fade + slide */
+.fade-in-slow {
+    opacity: 0;
+    transform: translateY(25px);
+    animation: fadeSlide 1s ease forwards;
+}
+.fade-in-delay {
+    opacity: 0;
+    transform: translateY(25px);
+    animation: fadeSlide 1.1s ease forwards;
+    animation-delay: .15s;
+}
+@keyframes fadeSlide {
+    0% { opacity: 0; transform: translateY(30px); }
+    100% { opacity: 1; transform: translateY(0); }
+}
+
+/* Card pop animation */
+.cardPop {
+    animation: popIn 0.7s cubic-bezier(0.18, 0.89, 0.32, 1.28);
+}
+@keyframes popIn {
+    0% { opacity: 0; transform: scale(0.80); }
+    60% { opacity: 1; transform: scale(1.03); }
+    100% { transform: scale(1); }
+}
+
+/* Logo pop + rotate wipe */
+.logoPop {
+    opacity: 0;
+    animation: logoFade 1.2s ease forwards;
+}
+@keyframes logoFade {
+    0% { opacity:0; transform: scale(.6) rotate(-8deg); }
+    70% { opacity:1; transform: scale(1.05) rotate(0deg); }
+    100% { transform: scale(1); }
+}
+
+/* Input smooth glow */
+.smooth-input:focus {
+    border-color: #d90429 !important;
+    box-shadow: 0 0 8px rgba(217,4,41,0.3);
+    transition: .25s;
+}
+

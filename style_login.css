@@ -1,0 +1,298 @@
+/* ======================================================
+   RESET
+====================================================== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: "Poppins", sans-serif;
+}
+
+/* ======================================================
+   BACKGROUND LOGIN
+====================================================== */
+body.fade-body {
+    background-color: #f6f6f6;
+    background-image: url("bg-login.jpg");
+    background-size: cover;
+    background-repeat: no-repeat;
+    background-position: center center;
+
+    animation: fadeIn 0.7s ease-out;
+}
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+/* ======================================================
+   CONTAINER WRAPPER
+====================================================== */
+.container {
+    width: 100%;
+    height: 100vh;
+    position: relative;
+}
+
+/* ======================================================
+   LEFT SIDE (LOGO BESAR)
+====================================================== */
+.left-side {
+    position: absolute;
+    left: 8%;
+    top: 50%;
+    transform: translateY(-50%);
+}
+
+.brand-full {
+    width: 420px;
+    opacity: 0;
+    animation: fadeSlide 1s ease forwards;
+}
+
+/* ======================================================
+   LOGIN CARD
+====================================================== */
+.login-card {
+    background: #ffffff;
+    width: 460px;
+    padding: 45px 40px;
+    border-radius: 22px;
+    box-shadow: 0 12px 30px rgba(0,0,0,0.12);
+
+    position: absolute;
+    right: 10%;
+    top: 50%;
+    transform: translateY(-50%);
+
+    animation: popIn 0.7s cubic-bezier(0.18,0.89,0.32,1.28);
+}
+
+@keyframes popIn {
+    0% { opacity: 0; transform: translateY(-50%) scale(.82); }
+    60% { opacity: 1; transform: translateY(-50%) scale(1.03); }
+    100% { transform: translateY(-50%) scale(1); }
+}
+
+/* ======================================================
+   LOGO KECIL DI ATAS CARD
+====================================================== */
+.card-logo {
+    width: 85px;
+    display: block;
+    margin: 0 auto 12px auto;
+}
+
+.logoPop {
+    opacity: 0;
+    animation: logoFade 1.2s ease forwards;
+}
+
+@keyframes logoFade {
+    0% { opacity:0; transform: scale(.6) rotate(-8deg); }
+    70% { opacity:1; transform: scale(1.05) rotate(0); }
+    100% { transform: scale(1); opacity:1; }
+}
+
+/* ======================================================
+   LOGIN TITLE
+====================================================== */
+.login-title {
+    text-align: center;
+    font-size: 24px;
+    color: #b30000;
+    margin-bottom: 22px;
+
+    opacity: 0;
+    animation: fadeSlide 1.1s ease forwards;
+    animation-delay: .15s;
+}
+
+.fade-in-delay {
+    opacity: 0;
+    animation: fadeSlide 1.2s ease forwards;
+    animation-delay: .25s;
+}
+
+@keyframes fadeSlide {
+    0% { opacity: 0; transform: translateY(30px); }
+    100% { opacity: 1; transform: translateY(0); }
+}
+
+/* ======================================================
+   INPUT LOGIN
+====================================================== */
+.login-card input {
+    width: 100%;
+    padding: 15px 18px;
+    border-radius: 12px;
+    border: none;
+    background-color: #ffc6c6;
+    font-size: 15px;
+    margin-bottom: 14px;
+    outline: none;
+    transition: .25s ease;
+}
+
+/* Hover */
+.login-card input:hover {
+    background-color: #ffdddd;
+    box-shadow: 0 0 8px rgba(217,4,41,0.25);
+    transform: scale(1.02);
+}
+
+/* Focus */
+.login-card input:focus {
+    border: 2px solid #d90429;
+    background-color: #ffe5e5;
+    box-shadow: 0 0 10px rgba(217,4,41,0.35);
+    transform: scale(1.025);
+}
+
+/* ======================================================
+   BUTTON WRAPPER
+====================================================== */
+.button-row {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+}
+
+.btn-outline,
+.btn-primary {
+    flex: 1;
+    padding: 12px 0;
+    border-radius: 25px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+/* OUTLINE */
+.btn-outline {
+    background: #fff;
+    border: 2px solid #b30000;
+    color: #b30000;
+}
+.btn-outline:hover {
+    background: #e63946;
+    color: white;
+    transform: scale(1.05);
+    transition: .2s;
+}
+
+/* PRIMARY */
+.btn-primary {
+    background: #b30000;
+    border: none;
+    color: white;
+}
+.btn-primary:hover {
+    background: #d60000;
+    transform: scale(1.05);
+    transition: .2s;
+}
+
+/* ======================================================
+   MODAL REGISTER
+====================================================== */
+.modal-backdrop.show {
+    backdrop-filter: blur(6px);
+}
+
+.login-animated {
+    border-radius: 18px;
+    background: #ffffffdd;
+    backdrop-filter: blur(10px);
+
+    animation: fadeSlide .5s ease-out forwards;
+}
+
+.login-animated input,
+.login-animated select,
+.login-animated textarea {
+    padding: 12px;
+    border-radius: 12px;
+    border: 1px solid #ccc;
+    font-size: 15px;
+}
+
+/* ======================================================
+   BLOOD DROP LOADING SCREEN
+====================================================== */
+
+#bloodLoading {
+    position: fixed;
+    top: 0; 
+    left: 0;
+    width: 100%;
+    height: 100vh;
+    background: linear-gradient(160deg, #8b0000, #b30000, #ff4444);
+    display: none;          /* HIDDEN default */
+    justify-content: center;
+    align-items: center;
+    z-index: 99999;
+    overflow: hidden;
+    backdrop-filter: blur(6px);
+}
+
+/* Tetes darah */
+.blood-drop {
+    width: 22px;
+    height: 22px;
+    background: #ff0000;
+    border-radius: 50% 50% 60% 60%;
+    position: absolute;
+    top: -40px;
+    animation: drop 1.6s infinite ease-in;
+    box-shadow: 0 0 12px rgba(255,0,0,0.7);
+}
+
+@keyframes drop {
+    0% { opacity: 0; transform: translateY(-40px) scale(0.5); }
+    20% { opacity: 1; transform: translateY(50px) scale(1); }
+    80% { opacity: 1; transform: translateY(75vh) scale(0.9); }
+    100% { opacity: 0; transform: translateY(100vh) scale(0.5); }
+}
+
+.drop1 { left: 45%; animation-delay: 0s; }
+.drop2 { left: 50%; animation-delay: .4s; }
+.drop3 { left: 55%; animation-delay: .8s; }
+
+/* Logo */
+.blood-logo {
+    width: 140px;
+    position: absolute;
+    top: 35%;
+    animation: pulseLogo 1.6s infinite ease-in-out;
+}
+
+@keyframes pulseLogo {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.07); }
+    100% { transform: scale(1); }
+}
+
+/* Genangan darah */
+.blood-pool {
+    position: absolute;
+    bottom: 0;
+    width: 140%;
+    height: 120px;
+    background: #b30000;
+    border-radius: 50% 50% 0 0;
+    animation: wave 5s infinite ease-in-out;
+}
+
+@keyframes wave {
+    0%, 100% { transform: translateX(0); }
+    50%      { transform: translateX(-40px); }
+}
+
+/* Fade out loading */
+.fade-out {
+    animation: fadeOut 0.7s ease forwards;
+}
+@keyframes fadeOut {
+    to { opacity: 0; visibility: hidden; }
+}
